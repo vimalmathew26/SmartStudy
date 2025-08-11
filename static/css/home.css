@@ -1,0 +1,45 @@
+/* home.css */
+body {
+    font-family: Arial, sans-serif;
+    background-image: url('/static/images/home.jpg');  /* Specify your image path */
+    background-size: cover;                          /* Make the image cover the entire background */
+    background-position: center;                     /* Center the image */
+    background-repeat: no-repeat;                    /* Ensure the image doesn't repeat */
+    height: 100vh;                                   /* Full height of the viewport */
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background-color: #4CAF50;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 96px ;
+    color: #0019f8;
+    text-align: center;
+    padding-top: 125px;
+    padding-bottom: 0%;
+}
+
+p {
+    text-align: center;
+    font-size: 24px;
+    color: #06080a;
+}
+nav {
+        text-align: center;
+        padding-top: 30px;
+
+}
+a {
+    padding-left: 50px;
+    padding-right: 50px;
+    text-decoration: solid;
+    color: #1f6940;
+    font-size: 28px;
+    
+}

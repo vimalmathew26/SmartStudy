@@ -1,0 +1,57 @@
+<!-- registration/register.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/register.css' %}">
+</head>
+<body>
+    <h1>Register to SmartStudy</h1>
+    
+    <form method="POST" action="{% url 'register' %}">
+        {% csrf_token %}
+
+        <!-- Name Field -->
+        <div class="form-group">
+            <label for="id_name">Enter Your Name:</label>
+            <input type="text" name="name" id="id_name" value="{{ form.name.value|default_if_none:'' }}">
+        </div>
+
+        <!-- Role Field (Teacher or Student) -->
+        <div class="form-group">
+            <label for="id_role">Are you a teacher or student:</label>
+            <select name="role" id="id_role">
+                {% for value, label in form.role.field.choices %}
+                    <option value="{{ value }}" {% if value == form.role.value %}selected{% endif %}>
+                        {{ label }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Password Field -->
+        <div class="form-group">
+            <label for="id_password">Enter the Password:</label>
+            <input type="password" name="password" id="id_password">
+        </div>
+
+        <!-- Course Field (MCA or MBA) -->
+        <div class="form-group">
+            <label for="id_course">Select your Course:</label>
+            <select name="course" id="id_course">
+                {% for value, label in form.course.field.choices %}
+                    <option value="{{ value }}" {% if value == form.course.value %}selected{% endif %}>
+                        {{ label }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        <br><br>
+        <!-- Submit Button -->
+        <button type="submit" id="sub">Create Account</button>
+    </form>
+</body>
+</html>

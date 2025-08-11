@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+
+</head>
+<body>
+
+    <div class="container">
+        <h1>SmartStudy Dashboard</h1>
+        <div class="dashboard">
+            <!-- Tasks Card -->
+            <div class="card">
+                <h2>Tasks</h2>
+                <ul>
+                    <li>Task 1: Complete the dashboard layout</li>
+                    <li>Task 2: Work on Selenium project</li>
+                </ul>
+                <a href="{% url 'tasks' %}" class="add-btn">Add Task</a>
+            </div>
+
+            <!-- Plans Card -->
+            <div class="card">
+                <h2>Plans</h2>
+                <ul>
+                    <li>Plan 1: Finish assignments by next Monday</li>
+                    <li>Plan 2: Review exam syllabus</li>
+                </ul>
+                <a href="{% url 'plans' %}" class="add-btn">Add Plan</a>
+            </div>
+
+            <!-- Assignments Card -->
+            <div class="card">
+                <h2>Assignments</h2>
+                <ul>
+                    <li>Assignment 1: Database Systems</li>
+                    <li>Assignment 2: Web Development Project</li>
+                </ul>
+                <a href="{% url 'assignments' %}" class="add-btn">Add Assignment</a>
+            </div>
+
+            <!-- Schedules Card -->
+            <div class="card">
+                <h2>Schedules</h2>
+                <ul>
+                    <li>Class: MCA 3rd Sem - 10:00 AM</li>
+                    <li>Study Group: 3:00 PM</li>
+                </ul>
+                <a href="{% url 'schedules' %}" class="add-btn">Add Schedule</a>
+            </div>
+
+            <!-- Upcoming Events Card -->
+            <div class="card">
+                <h2>Upcoming (Classes & Exams)</h2>
+                <ul>
+                    <li>Class: AI Lecture - Oct 5th</li>
+                    <li>Exam: Data Structures - Oct 10th</li>
+                </ul>
+                <a href="{% url 'upcomings' %}" class="add-btn">Add Event</a>
+            </div>
+
+            <!-- Progress Card -->
+            <div class="card">
+                <h2>Progress</h2>
+                <ul>
+                    <li>Course Completion: 70%</li>
+                    <li>Project Milestones: 50% Done</li>
+                </ul>
+                <a href="{% url 'progress' %}" class="add-btn">Track Progress</a>
+            </div>
+
+            <!-- Reminders Card -->
+            <div class="card">
+                <h2>Reminders</h2>
+                <ul>
+                    <li>Submit Project Proposal - Sep 30th</li>
+                    <li>Prepare for Presentation - Oct 5th</li>
+                </ul>
+                <a href="{% url 'reminders' %}" class="add-btn">Add Reminder</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>SmartStudy Dashboard © 2024</p>
+    </footer>
+
+</body>
+</html>

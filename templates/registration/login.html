@@ -1,0 +1,39 @@
+<!-- registration/login.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+<body>
+    <h1>Login to SmartStudy</h1>
+    {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+                <h2{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</h2>
+            {% endfor %}
+        </ul>
+    {% endif %}
+    <form method="POST" action="{% url 'login' %}">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <div class="form-group">
+            <label for="id_username">Enter your Name:</label>
+            {{ form.username }}
+        </div>
+<br>
+        <div class="form-group">
+            <label for="id_password">Enter Password:</label>
+            {{ form.password }}
+        </div><br><br>
+
+        <button type="submit" id="sub">Login</button>
+       <br><br><br> <a href="{% url 'register' %}">Don't have an account?</a>
+
+    </form>
+
+</body>
+</html>
